@@ -70,7 +70,14 @@ void main() {
 		const ctn = containerEl;
 		if (!ctn) return;
 
-		const renderer = new Renderer();
+		// Decorative backdrop: a browser without WebGL must still hydrate
+		// the page and render the rest of the UI.
+		let renderer: Renderer;
+		try {
+			renderer = new Renderer();
+		} catch {
+			return;
+		}
 		const gl = renderer.gl;
 		gl.clearColor(1, 1, 1, 1);
 

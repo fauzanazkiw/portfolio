@@ -14,9 +14,11 @@ for (const width of [375, 768, 1440]) {
 		await expect(page.locator('html')).toHaveClass(/dark/);
 		await page.reload();
 		await expect(page.locator('html')).toHaveClass(/dark/);
-		expect(
-			await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
-		).toBe(true);
+		// Lenis can briefly inflate scrollWidth while its smooth-scroll transform
+		// settles after a reload; wait for stable layout rather than one sample.
+		await expect
+			.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+			.toBe(true);
 		await toggle.focus();
 		await page.keyboard.press('Enter');
 		await expect(page.locator('html')).not.toHaveClass(/dark/);

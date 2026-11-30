@@ -199,13 +199,19 @@ export function startScroll(): () => void {
 	pointerIsFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 	if (!reduced) {
-		lenis = new Lenis({
-			lerp: 0.085,
-			wheelMultiplier: 0.95,
-			smoothWheel: true,
-			syncTouch: false,
-			autoRaf: false
-		});
+		try {
+			lenis = new Lenis({
+				lerp: 0.085,
+				wheelMultiplier: 0.95,
+				smoothWheel: true,
+				syncTouch: false,
+				autoRaf: false
+			});
+		} catch {
+			// Native scrolling is a fine fallback for browsers where Lenis
+			// cannot initialise; the rAF loop still drives every section.
+			lenis = null;
+		}
 	}
 
 	probe = document.createElement('div');
@@ -217,10 +223,14 @@ export function startScroll(): () => void {
 	window.addEventListener('resize', measureViewport);
 
 	// Fonts and images shift layout after first paint; remeasure when they do.
-	const resize = new ResizeObserver(() => {
-		forceFrame = true;
-	});
-	resize.observe(document.body);
+	// Older mobile WebViews may not expose ResizeObserver at all.
+	const resize =
+		typeof ResizeObserver === 'undefined'
+			? null
+			: new ResizeObserver(() => {
+					forceFrame = true;
+				});
+	resize?.observe(document.body);
 
 	lastY = -1;
 	raf = requestAnimationFrame(frame);
@@ -229,7 +239,7 @@ export function startScroll(): () => void {
 		running = false;
 		cancelAnimationFrame(raf);
 		window.removeEventListener('resize', measureViewport);
-		resize.disconnect();
+		resize?.disconnect();
 		probe?.remove();
 		probe = null;
 		lenis?.destroy();

@@ -71,7 +71,7 @@ export type SiteContent = {
 
 	skills: { title: string; description: string; groups: Record<string, Technology[]> };
 
-	socials: { github: string; linkedin: string; instagram: string };
+	socials: { github: string; linkedin: string };
 
 	footer: { subtitle: string; credits: string; linkGroups: LinkGroup[] };
 };
@@ -123,8 +123,7 @@ export const siteContent: SiteContent = {
 		contactCta: 'Contact me',
 		socials: [
 			{ label: 'GitHub', href: 'https://github.com/fauzanazkiw' },
-			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/azkifuzan/' },
-			{ label: 'Instagram', href: 'https://instagram.com/fauzanazkiw' }
+			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/azkifuzan/' }
 		]
 	},
 
@@ -224,8 +223,7 @@ export const siteContent: SiteContent = {
 
 	socials: {
 		github: 'https://github.com/fauzanazkiw',
-		linkedin: 'https://www.linkedin.com/in/azkifauzan/',
-		instagram: 'https://instagram.com/fauzanazkiw'
+		linkedin: 'https://www.linkedin.com/in/azkifauzan/'
 	},
 
 	footer: {
@@ -246,7 +244,7 @@ export const siteContent: SiteContent = {
 				links: [
 					{ label: 'GitHub', href: 'https://github.com/fauzanazkiw', external: true },
 					{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/azkifauzan/', external: true },
-					{ label: 'Instagram', href: 'https://instagram.com/fauzanazkiw', external: true },
+
 					{ label: 'Resume', href: RESUME, external: true }
 				]
 			}

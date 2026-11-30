@@ -281,14 +281,20 @@ void main(){
 				cleanup();
 			}
 
-			// Create new renderer
+			// Create new renderer. A browser without WebGL must not take down
+			// hydration for the rest of the page — the effect is decorative.
 			const canvas = document.createElement('canvas');
-			const renderer = new THREE.WebGLRenderer({
-				canvas,
-				antialias,
-				alpha: true,
-				powerPreference: 'high-performance'
-			});
+			let renderer: THREE.WebGLRenderer;
+			try {
+				renderer = new THREE.WebGLRenderer({
+					canvas,
+					antialias,
+					alpha: true,
+					powerPreference: 'high-performance'
+				});
+			} catch {
+				return;
+			}
 
 			renderer.domElement.style.width = '100%';
 			renderer.domElement.style.height = '100%';

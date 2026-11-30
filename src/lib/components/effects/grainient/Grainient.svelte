@@ -159,12 +159,19 @@ void main(){
 		const ctn = containerEl;
 		if (!ctn) return;
 
-		const renderer = new Renderer({
-			webgl: 2,
-			alpha: true,
-			antialias: false,
-			dpr: Math.min(window.devicePixelRatio || 1, 2)
-		});
+		// Decorative backdrop: skip it cleanly when WebGL is unavailable so
+		// the rest of the page can still hydrate and render.
+		let renderer: Renderer;
+		try {
+			renderer = new Renderer({
+				webgl: 2,
+				alpha: true,
+				antialias: false,
+				dpr: Math.min(window.devicePixelRatio || 1, 2)
+			});
+		} catch {
+			return;
+		}
 
 		const gl = renderer.gl;
 		const canvas = gl.canvas as HTMLCanvasElement;

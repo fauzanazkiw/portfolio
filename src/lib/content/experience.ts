@@ -28,21 +28,5 @@ export const experience: Experience[] = [
 		company: 'PT Pilihanmu Indonesia Jaya',
 		description:
 			'Developed and maintained more than 8 RESTful API endpoints using Laravel to support the Pilih Jurusan web application. Containerized the development environment using Docker, Dockerfile, and Nginx. Designed a database schema (ERD) covering more than 6 entities and implemented it using PostgreSQL, Laravel Eloquent ORM, and migrations. Automated testing and deployment pipelines with GitHub Actions (CI/CD), reducing manual deployment steps by up to 80%. Managed project dependencies using Composer.'
-	},
-	{
-		role: 'Founding Engineer',
-		date: 'Jan 2025 - Jan 2026',
-		stack: [
-			Technology.Go,
-			Technology.Svelte,
-			Technology.Postgres,
-			Technology.Redis,
-			Technology.Docker,
-			Technology.Aws,
-			Technology.Grafana
-		],
-		company: 'Butter',
-		description:
-			'Sole technical owner of a US-founded content-generation SaaS, from idea to 1,500 active users, and technical lead for 3 full-stack engineers as the team grew. Built the AI pipeline that differentiated it (multi-model LLM selection, FFmpeg, GPU scheduling) running 2,000+ jobs/day at ~2.4 min median, plus Stripe billing, a multi-vendor marketplace and the observability behind 99.9% uptime.'
 	}
 ];

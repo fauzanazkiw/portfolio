@@ -62,16 +62,6 @@
 				<Button
 					variant="outline"
 					size="icon"
-					href={socials.instagram}
-					target="_blank"
-					aria-label="Instagram"
-				>
-					<SocialIcon platform="instagram" />
-				</Button>
-
-				<Button
-					variant="outline"
-					size="icon"
 					href={socials.github}
 					target="_blank"
 					aria-label="GitHub"

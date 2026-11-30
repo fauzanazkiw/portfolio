@@ -3,7 +3,16 @@
 	import { progress, startScroll } from '$lib/components/motion/scroll';
 	import { inview } from '$lib/components/actions/inview';
 
-	onMount(startScroll);
+	let section = $state<HTMLElement>();
+
+	onMount(() => {
+		if (section?.hasAttribute('data-ready')) return;
+		// Enable the scrub only after the engine is running. If hydration fails
+		// before this point, the SSR markup stays fully visible instead of blank.
+		section?.setAttribute('data-ready', '');
+		const stop = startScroll();
+		return stop;
+	});
 
 	type Tone = 'serif' | 'azure' | 'ember';
 
@@ -45,7 +54,15 @@
 	];
 </script>
 
-<section class="track" id="about" use:progress use:inview data-section="about" data-mood="quiet">
+<section
+	class="track"
+	id="about"
+	bind:this={section}
+	use:progress
+	use:inview
+	data-section="about"
+	data-mood="quiet"
+>
 	<div class="stage">
 		<svg class="schema" viewBox="0 0 440 548" fill="none" aria-hidden="true">
 			<g class="part" style="--at: 0.2">
@@ -326,6 +343,18 @@
 
 	.stat dt {
 		margin-top: 0.5rem;
+	}
+
+	/* No running engine (SSR, no-JS, or a failed hydration) means no scrub.
+	   Show the finished scene rather than leaving words and stats invisible. */
+	.track:not([data-ready]) .w,
+	.track:not([data-ready]) .stat {
+		opacity: 1;
+		transform: none;
+	}
+
+	.track:not([data-ready]) .part {
+		--d: 1;
 	}
 
 	@media (min-width: 900px) {
